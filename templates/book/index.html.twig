@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Livres{% endblock %}
+
+{% block body %}
+<h2>Liste des Livres</h2>
+
+<a href="{{ path('book_add') }}" class="btn btn-primary mb-3">➕ Ajouter un livre</a>
+
+{% if books is not empty %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Date de publication</th>
+                <th>Publié</th>
+                <th>Catégorie</th>
+                <th>Auteur</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+                <tr>
+                    <td>{{ book.id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.publicationDate ? book.publicationDate|date('Y-m-d') : '' }}</td>
+                    <td>{{ book.published ? 'Oui' : 'Non' }}</td>
+                    <td>{{ book.category }}</td>
+                    <td>{{ book.author.username }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Aucun livre enregistré.</p>
+{% endif %}
+{% endblock %}

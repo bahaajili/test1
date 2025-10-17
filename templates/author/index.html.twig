@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Auteurs{% endblock %}
+
+{% block body %}
+<h2>📚 Liste des Auteurs</h2>
+
+<a href="{{ path('author_add') }}" class="btn btn-primary mb-3">➕ Ajouter un auteur</a>
+
+{% if authors is not empty %}
+    <table style="width: 80%; border-collapse: collapse; border: 2px solid black;">
+        <thead>
+            <tr style="background-color: #333; color: white;">
+                <th style="border: 1px solid black; padding: 8px;">ID</th>
+                <th style="border: 1px solid black; padding: 8px;">Nom d’auteur</th>
+                <th style="border: 1px solid black; padding: 8px;">Email</th>
+                <th style="border: 1px solid black; padding: 8px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for author in authors %}
+                <tr>
+                    <td style="border: 1px solid black; padding: 8px;">{{ author.id }}</td>
+                    <td style="border: 1px solid black; padding: 8px;">{{ author.username }}</td>
+                    <td style="border: 1px solid black; padding: 8px;">{{ author.email }}</td>
+                    <td style="border: 1px solid black; padding: 8px;">
+                        <a href="{{ path('author_edit', { id: author.id }) }}" 
+                           style="margin-right:5px;">✏️ Edit</a>
+                        <a href="{{ path('author_delete', { id: author.id }) }}" 
+                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet auteur ?')">🗑️ Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Aucun auteur trouvé.</p>
+{% endif %}
+{% endblock %}

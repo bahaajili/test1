@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un Livre{% endblock %}
+
+{% block body %}
+<h2>Ajouter un nouveau Livre</h2>
+
+{{ form_start(form) }}
+    {{ form_row(form.title) }}
+    {{ form_row(form.publicationDate) }}
+    {{ form_row(form.published) }}
+    {{ form_row(form.category) }}
+    {{ form_row(form.author) }}
+    <button class="btn btn-success mt-3">Enregistrer</button>
+{{ form_end(form) }}
+
+<a href="{{ path('book_list') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+{% endblock %}

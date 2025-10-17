@@ -1,0 +1,35 @@
+<h1>Liste des usines</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Nombre matériel</th>
+            <th>Date production</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for usine in usines %}
+        <tr>
+            <td>{{ usine.id }}</td>
+            <td>{{ usine.nom }}</td>
+            <td>{{ usine.nbMateriel }}</td>
+            <td>{{ usine.dateProduction ? usine.dateProduction|date('d/m/Y') }}</td>
+            <td>{{ usine.statut ? 'Actif' : 'Inactif' }}</td>
+            <td>
+                <a href="{{ path('app_usine_details', {'id': usine.id}) }}">Voir</a> |
+                <a href="{{ path('app_usine_edit', {'id': usine.id}) }}">Éditer</a> |
+                <form action="{{ path('app_usine_delete', {'id': usine.id}) }}" method="POST" style="display:inline;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ usine.id) }}">
+                    <button type="submit" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette usine ?')">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_usine_create') }}">Créer une nouvelle usine</a>
